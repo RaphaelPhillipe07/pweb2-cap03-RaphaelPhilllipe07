@@ -42,6 +42,12 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  if (req.method === 'DELETE' && req.url.startsWith('/itens/')) {
+    res.writeHead(204);
+    res.end();
+    return;
+  }
+
   res.writeHead(404);
   res.end();
 });
