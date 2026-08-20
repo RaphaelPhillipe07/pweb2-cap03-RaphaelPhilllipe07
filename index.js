@@ -48,6 +48,12 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  if (req.method === 'PATCH' && req.url === '/config') {
+    res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Configuração atualizada');
+    return;
+  }
+
   res.writeHead(404);
   res.end();
 });
