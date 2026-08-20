@@ -9,6 +9,13 @@ const server = http.createServer((req, res) => {
     res.end('Olá, Mundo!');
     return;
   }
+
+  if (req.method === 'GET' && req.url === '/sobre') {
+    res.writeHead(200, { 'Content-Type': 'text/html' });
+    res.end('<h1>Sobre</h1>');
+    return;
+  }
+
   res.writeHead(404);
   res.end();
 });
