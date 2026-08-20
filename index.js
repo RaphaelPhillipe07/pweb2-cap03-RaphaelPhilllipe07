@@ -23,6 +23,18 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  if (req.method === 'POST' && req.url === '/echo') {
+    let corpo = '';
+    req.on('data', (parte) => {
+      corpo += parte.toString();
+    });
+     req.on('end', () => {
+      res.writeHead(200);
+      res.end(corpo);
+    });
+      return;
+    }
+
   res.writeHead(404);
   res.end();
 });
