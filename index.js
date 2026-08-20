@@ -16,6 +16,13 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  if (req.method === 'GET' && req.url.startsWith('/saudacao/')) {
+    const nome = req.url.split('/')[2];
+    res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end(`Olá, ${decodeURIComponent(nome)}!`);
+    return;
+  }
+
   res.writeHead(404);
   res.end();
 });
