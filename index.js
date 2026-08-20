@@ -73,6 +73,18 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  if (req.method === 'GET' && req.url === '/secreto') {
+    const senha = req.headers['x-senha'];
+    if (senha === '1234') {
+      res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Acesso liberado');
+    } else {
+      res.writeHead(401, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Não autorizado');
+    }
+    return;
+  }
+
   res.writeHead(404);
   res.end();
 });
