@@ -60,6 +60,19 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  if (req.method === 'GET' && req.url === '/agente') {
+    const userAgent = (req.headers['user-agent'] || '').toLowerCase();
+    res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
+    if (userAgent.includes('curl')) {
+      res.end('Você é o cURL');
+    } else if (userAgent.includes('chrome')) {
+      res.end('Você é um navegador');
+    } else {
+      res.end('Agente desconhecido');
+    }
+    return;
+  }
+
   res.writeHead(404);
   res.end();
 });
