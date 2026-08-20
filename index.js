@@ -54,6 +54,12 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  if (req.method === 'HEAD' && req.url === '/status') {
+    res.writeHead(200, { 'X-Status': 'ok' });
+    res.end();
+    return;
+  }
+
   res.writeHead(404);
   res.end();
 });
